@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+        .slider-container {
+            position: relative;
+            max-width: 900px;
+            margin: 2rem auto;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .slides {
+            display: flex;
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .slide-item {
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: #e5e7eb;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .dot.active {
+            background-color: #4f46e5;
+        }
+        .nav-btn {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 9999px;
+            padding: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease;
+        }
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation Bar -->
+    <header class="bg-white shadow-md rounded-b-l p-4 md:px-4 lg:px-12 fixed w-full z-10 top-0">
+        <nav class="container mx-auto flex justify-between items-center py-0">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold text-gray-900" style="color: #a49126;">  مستلزمات الإحرام 
+              <ul>Ihram Essentials </ul></a>
+            
+            <!-- Desktop Navigation -->
+            <ul class="hidden md:flex space-x-8 lg:space-x-12">
+                <li><a href="#" class="text-gray-600 ">Home</a></li>
+                <li><a href="#Gifts" class="text-gray-600 ">Gifts</a></li>
+                <li><a href="./shop.html" class="text-gray-600 ">Products</a></li>
+                <li><a href="#About" class="text-gray-600 ">About</a></li>
+                <li><a href="#contact" class="text-gray-600 ">Contact</a></li>
+            </ul>
+            <!-- CTA Button for Desktop -->
+            <a href="./shop.html" class="hidden md:block hover:bg-warning text-white font-medium py-2 px-6 rounded-full shadow-lg transition duration-300 transform hover:scale-105"style="background:#a49126;">
+                Shop Now
+            </a>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-black transition duration-300 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2 border-t mt-2">
+            <ul class="flex flex-col space-y-4">
+                <li><a href="#" class="block text-gray-600 hover:text-black transition duration-300">Home</a></li>
+                <li><a href="#Gifts" class="block text-gray-600 hover:text-black  transition duration-300">Gifts</a></li>
+                 <li><a href="#" class="block text-gray-600 hover:text-black  transition duration-300">Products</a></li>
+                <li><a href="#About" class="block text-gray-600 hover:text-black  transition duration-300">About</a></li>
+                <li><a href="#contact" class="block text-gray-600 hover:text-black  transition duration-300">Contact</a></li>
+            </ul>
+            <a href="./shop.html" class="block mt-6 w-full text-center  hover:bg-indigo-700 text-white font-medium py-2 px-6 rounded-full shadow-lg transition duration-300 transform hover:scale-105"style="background:#a49126;">
+                Shop Now
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="pt-24 lg:pt-32 pb-16 lg:pb-24">
+        <section class="container mx-auto px-4 sm:px-8 lg:px-12 flex flex-col-reverse lg:flex-row items-center justify-between gap-8 lg:gap-16">
+            <!-- Left Side: Content -->
+            <div class="lg:w-1/2 text-center lg:text-left">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight" style="text-align: start;">
+                    <span class="">
+                        Launch Your Idea
+                    </span>
+                    <br class="hidden sm:block" /> with Confidence.
+                </h1>
+                <p class="mt-4 text-lg sm:text-xl text-gray-600 leading-relaxed"style="text-align:Start;">
+                    Our platform provides the tools and resources you need to turn your vision into a reality, effortlessly.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <a href="./shop.html" class=" hover:bg-warning text-white font-semibold py-3 px-12 rounded-full shadow-xl transition duration-300 transform hover:-translate-y-1"style="background:#a49126;">
+                        Shop Now
+                    </a>
+                   <a href="#" class="btn mt-2">View Details</a>
+                </div>
+            </div>
+            <!-- Right Side: Image/Visual -->
+            <div class="lg:w-1/2 w-full max-w-lg lg:max-w-none">
+                 <div class="slider-container">
+        <div id="image-slider" class="slides">
+            <!-- Slide 1 -->
+            <div class="slide-item">
+                <img src="./cor img 1.jpg" alt="Slider Image 1" class="w-full h-auto">
+            </div>
+            <!-- Slide 2 -->
+            <div class="slide-item">
+                <img src="./cor img 2.jpg" alt="Slider Image 2" class="w-full h-auto">
+            </div>
+            <!-- Slide 3 -->
+            <div class="slide-item">
+                <img src="./cor img 3.jpg" alt="Slider Image 3" class="w-full h-auto">
+            </div>
+            <!-- Slide 4 -->
+            <div class="slide-item">
+                <img src="./cor img 4.jpg" alt="Slider Image 4" class="w-full h-auto">
+            </div>
+        </div>
+
+        <!-- Slider Navigation Buttons -->
+        <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+            <button id="prev-slide" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+        </div>
+        <div class="absolute inset-y-0 right-0 flex items-center pr-4">
+            <button id="next-slide" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Pagination Dots -->
+        <div id="slider-dots" class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-3 z-10">
+            <button class="dot active"></button>
+            <button class="dot"></button>
+            <button class="dot"></button>
+            <button class="dot"></button>
+        </div>
+    </div>
+
+            </div>
+        </section>
+    </main>
+    
+<body>
+  <section id="Gifts">
+    <div class="container my-5">
+    <h2 class="text-center mb-4">Our Gift Collections</h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="./zam_zam_resized.jpg" class="card-img-top" alt="Product 1">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Product Name 1</h5>
+                    <p class="card-text">A brief, captivating description of Product 1. Highlight its key features.</p>
+                    <a href="#" class="btn mt-2">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="./dates_resized.jpg" class="card-img-top" alt="Product 2">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Product Name 2</h5>
+                    <p class="card-text">A brief, captivating description of Product 2. Highlight its key features.</p>
+                    <a href="#" class="btn mt-2">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="./candy_resized.jpg" class="card-img-top" alt="Product 3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Product Name 3</h5>
+                    <p class="card-text">A brief, captivating description of Product 3. Highlight its key features.</p>
+                    <a href="#" class="btn mt-2">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="./prayer_mat_resized.jpg" class="card-img-top" alt="Product 4">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Product Name 4</h5>
+                    <p class="card-text">A brief, captivating description of Product 4. Highlight its key features.</p>
+                    <a href="#" class="btn  mt-2">View Details</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+ </section>
+
+<div class="container my-5">
+    <div class="row align-items-center">
+
+        <div class="container my-5">
+    <div class="row align-items-center">
+
+        <div class="col-md-6">
+            <img src="./cor img 3.jpg" class="img-fluid rounded shadow" alt="Description of the image">
+        </div>
+
+        <div class="col-md-6 mt-4 mt-md-0">
+            <h2>Your Heading Here</h2>
+            <p>
+                This is the paragraph that accompanies the image. You can use this space to tell a story,
+                describe your product, or provide detailed information. The `col-md-6` class in Bootstrap
+                ensures that this text will be placed right next to the image on larger screens. On mobile
+                devices, the layout will gracefully stack with the image on top and the text below.
+            </p>
+            <p>
+                You can add more paragraphs here to provide a richer description. This is an excellent way
+                to present your content in a visually appealing and organized manner.
+            </p>
+            <a href="#" class="btn  mt-3">Learn More</a>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row align-items-center"> 
+
+        <div class="col-md-6 mt-4 mt-md-0">
+            <h2>Your Heading Here</h2>
+            <p>
+                This is the paragraph that accompanies the image. You can use this space to tell a story,
+                describe your product, or provide detailed information. The `col-md-6` class in Bootstrap
+                ensures that this text will be placed right next to the image on larger screens. On mobile
+                devices, the layout will gracefully stack with the image on top and the text below.
+            </p>
+            <p>
+                You can add more paragraphs here to provide a richer description. This is an excellent way
+                to present your content in a visually appealing and organized manner.
+            </p>
+            <a href="#" class="btn  mt-3">Learn More</a>
+
+        </div>
+        <div class="col-md-6">
+            <img src="./cor img 1.jpg" class="img-fluid rounded shadow" alt="Description of the image">
+        </div>
+
+    </div>
+</div>
+ <section id="About">
+<div class="container my-2"style="text-align:center;">
+    <h2 class="text-center mb-4">About us</h2>
+    <p>At Ihram Essentials, distance is never a barrier to love and blessings. Our worldwide sending service ensures that your chosen Hajj and Umrah gifts reach your loved ones with care, no matter where they are — whether in India, the UK, the USA, the Middle East, or beyond. Every gift is thoughtfully packed with respect and spiritual value, from Zamzam water and dates to Ihram essentials and perfumes. With safe and secure packaging, fast and reliable delivery through trusted couriers, and the option to include personalized notes or heartfelt duas, we make gifting a truly meaningful experience. You can even surprise your loved ones by scheduling deliveries for special occasions like before Hajj, Eid, or upon their return from Umrah. With just one click, your blessings travel across the globe.</p>
+    <p>we believe every gift should arrive with the same care and respect as it was chosen. That’s why our worldwide delivery service is designed to be fast, safe, and reliable. No matter where your loved ones are — whether in India, the UK, the USA, the Middle East, or anywhere else — we make sure your Hajj and Umrah gifts reach them on time, in perfect condition. Each package is handled with extra care, using secure packaging to protect delicate items like Zamzam water, dates, perfumes, and Ihram cloths throughout the journey. We partner with trusted international couriers to ensure smooth delivery, while keeping you updated every step of the way with tracking options. To make the experience even more personal, you can add a custom note or dua that will be delivered along with your gift. You can also schedule deliveries to arrive on meaningful dates — before Hajj, during Eid, or upon a loved one’s return from Umrah — making every moment unforgettable. With Ihram Essentials, delivery is not just about shipping a package, it’s about delivering blessings, prayers, and joy straight to the hands of the people you care for.</p>
+</div>
+</section>
+<div class="container my-5">
+    <h2 class="text-center mb-4">Customer Reviews</h2>
+
+</div>
+  
+<div class="container my-2">
+  <div class="row text-center">
+    
+    <!-- Testimonial 1 -->
+    <div class="col-md-4 mb-4">
+      <div class="card shadow border-0 h-100">
+        <div class="card-body">
+          <p class="text-warning mb-2">★★★★★</p>
+          <h5 class="card-title">“Truly touched my parents”</h5>
+          <p class="card-text">
+            I ordered a Hajj gift box for my parents in Pakistan, and they received it on time with everything perfectly packed. The Zamzam water and dates made them so happy.
+          </p>
+        </div>
+        <div class="card-footer bg-white border-0">
+          <small class="text-muted">– Ayesha K., India</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonial 2 -->
+    <div class="col-md-4 mb-4">
+      <div class="card shadow border-0 h-100">
+        <div class="card-body">
+          <p class="text-warning mb-2">★★★★★</p>
+          <h5 class="card-title">“Made my Umrah journey easier”</h5>
+          <p class="card-text">
+            I bought the Ihram essentials kit before my trip, and it had everything I needed. The quality was excellent and delivery was quick.
+          </p>
+        </div>
+        <div class="card-footer bg-white border-0">
+          <small class="text-muted">– Hamza R., Saudi Arabia</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonial 3 -->
+    <div class="col-md-4 mb-4">
+      <div class="card shadow border-0 h-100">
+        <div class="card-body">
+          <p class="text-warning mb-2">★★★★★</p>
+          <h5 class="card-title">“A gift that carries barakah”</h5>
+          <p class="card-text">
+            I surprised my best friend with a gift hamper after her return from Umrah. The personalized dua card brought tears to her eyes.
+          </p>
+        </div>
+        <div class="card-footer bg-white border-0">
+          <small class="text-muted">– Fatima S., USA</small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<section id="contact">
+<div class="container my-5">
+  <div class="row">
+    
+    <!-- Left Side: Contact Details -->
+     
+    <div class="col-md-6 mb-4">
+      <div class="card shadow border-0 h-100x">
+        <div class="card-body"style="background: #FFD700;
+    background: linear-gradient(90deg,rgba(255, 215, 0, 1) 0%, rgba(0, 0, 0, 1) 100%);color:white;">
+          <h3 class="card- mb-3">Contact Us</h3>
+          <p class="card-text"style="color:white;">
+            Have questions, special requests, or want to know more about our Hajj & Umrah gift services?  
+            Feel free to reach out — we’re here to help you with worldwide delivery and enquiries.
+          </p>
+          <ul class="list-unstyled mt-3">
+            <li><strong>Email:</strong> info@yourbrand.com</li>
+            <li><strong>Phone:</strong> +91 98765 43210</li>
+            <li><strong>WhatsApp:</strong> +91 98765 43210</li>
+            <li><strong>Address:</strong> Your Company Address, City, Country</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+   
+    <!-- Right Side: Google Map -->
+    <div class="col-md-6 mb-4">
+      <div class="card shadow border-0 h-100">
+        <div class="card-body p-0">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.166748591798!2d-122.41941528468135!3d37.77492927975971!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c9f0e1c77%3A0x4a97aafc5fb4e0b9!2sSan%20Francisco!5e0!3m2!1sen!2sus!4v1694000000000!5m2!1sen!2sus" 
+            width="100%" 
+            height="350" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+</body>
+<footer class=" text-black w-100" style="color: black;">
+  <div class="container-fluid text-center px-0">
+    <div class="mb-4">
+      <h2 class="text-black fw-bolder mb-2">Let's Connect</h2>
+      <p class="text-black-50 mx-auto" style="max-width: 500px;">
+        Stay in the loop with our latest news and exclusive offers. We're excited to have you join our community.
+      </p>
+    </div>
+    <div class="mb-4">
+      <a href="#" class="text-black-50 me-3">
+        <i class="fab fa-facebook-f fa-lg"></i>
+      </a>
+      <a href="#" class="text-black-50 me-3">
+        <i class="fab fa-instagram fa-lg"></i>
+      </a>
+      <a href="#" class="text-black-50">
+        <i class="fab fa-twitter fa-lg"></i>
+      </a>
+    </div>
+    <div class="mb-4">
+      <a href="#About" class="text-black-50 me-3">About</a>
+      <span class="text-white-50 me-3">|</span>
+      <a href="./shop.html" class="text-black-50 me-3">Products</a>
+      <span class="text-white-50 me-3">|</span>
+      <a href="#contact" class="text-black-50">Contact</a>
+    </div>
+    <p class="text-muted small mb-0">© 2025 Shop. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        const slider = document.getElementById('image-slider');
+        const prevButton = document.getElementById('prev-slide');
+        const nextButton = document.getElementById('next-slide');
+        const dotsContainer = document.getElementById('slider-dots');
+        const dots = document.querySelectorAll('#slider-dots > button');
+        const slides = document.querySelectorAll('#image-slider > .slide-item');
+
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+
+        function updateSlider() {
+            slider.style.transform = `translateX(${-currentIndex * 100}%)`;
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex > 0) ? currentIndex - 1 : totalSlides - 1;
+            updateSlider();
+        });
+
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex < totalSlides - 1) ? currentIndex + 1 : 0;
+            updateSlider();
+        });
+
+        dotsContainer.addEventListener('click', (event) => {
+            if (event.target.classList.contains('dot')) {
+                const index = Array.from(dots).indexOf(event.target);
+                if (index !== -1) {
+                    currentIndex = index;
+                    updateSlider();
+                }
+            }
+        });
+
+        // Auto-play the slider every 5 seconds
+        let autoPlayInterval = setInterval(() => {
+            currentIndex = (currentIndex < totalSlides - 1) ? currentIndex + 1 : 0;
+            updateSlider();
+        }, 5000);
+
+        // Pause auto-play when hovering over the slider
+        const sliderContainer = document.querySelector('.slider-container');
+        sliderContainer.addEventListener('mouseenter', () => {
+            clearInterval(autoPlayInterval);
+        });
+
+        sliderContainer.addEventListener('mouseleave', () => {
+            autoPlayInterval = setInterval(() => {
+                currentIndex = (currentIndex < totalSlides - 1) ? currentIndex + 1 : 0;
+                updateSlider();
+            }, 5000);
+        });
+    </script>
+</html>
+
+<style>
+    /* Custom CSS for the carousel captions */
+.carousel-caption {
+  top: 50%;
+  transform: translateY(-50%);
+  bottom: initial;
+  left: 50%;
+  right: initial;
+  text-align: center;
+  width: 70%; /* Adjust as needed */
+  margin: auto;
+}
+
+.carousel-caption h5 {
+  font-size: 1.5rem; /* Small heading size */
+  font-weight: bold;
+}
+
+.carousel-caption p {
+ 
+  text-align: center;
+}
+
+/* Make text more readable with a dark overlay on the images */
+.carousel-item img {
+  filter: brightness(60%);
+  width: 800px;
+  height: 800px; /* Adjust the value for desired darkness */
+}
+
+/* Ensure the button is styled correctly */
+.carousel-caption .btn {
+  font-weight: 500;
+  border-radius: 5px;
+}
+ .container h2 {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+    .container p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #555;
+    }
+  .btn {
+  cursor: pointer;
+  position: relative;
+  padding: 10px 24px;
+  font-size: 18px;
+  color: rgb(193, 163, 98);
+  border: 2px solid rgb(193, 163, 98);
+  border-radius: 34px;
+  background-color: transparent;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 50px;
+  height: 50px;
+  border-radius: inherit;
+  scale: 0;
+  z-index: -1;
+  background-color: rgb(193, 163, 98);
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.btn:hover::before {
+  scale: 3;
+}
+
+.btn:hover {
+  color: #212121;
+  scale: 1.1;
+  box-shadow: 0 0px 20px rgba(193, 163, 98,0.4);
+}
+
+.btn:active {
+  scale: 1;
+}
+
+
+
+
+

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+        .slider-container {
+            position: relative;
+            max-width: 900px;
+            margin: 2rem auto;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .slides {
+            display: flex;
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .slide-item {
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: #e5e7eb;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .dot.active {
+            background-color: #4f46e5;
+        }
+        .nav-btn {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 9999px;
+            padding: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease;
+        }
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .details{
+         
+          padding: inherit;
+          margin:auto;
+          display: block;
+
+            
+        }
+    </style>
+
+
+</head>
+
+    <body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation Bar -->
+    <header class="bg-white shadow-md rounded-b-l p-4 md:px-4 lg:px-12 fixed w-full z-10 top-0">
+        <nav class="container mx-auto flex justify-between items-center py-0">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold text-gray-900" style="color: #a49126;">  مستلزمات الإحرام 
+              <ul>Ihram Essentials </ul></a>
+            
+            <!-- Desktop Navigation -->
+            <ul class="hidden md:flex space-x-8 lg:space-x-12">
+                <li><a href="./index.html" class="text-gray-600 ">Home</a></li>
+                <li><a href="#" class="text-gray-600 ">Products</a></li>
+                <li><a href="#contact" class="text-gray-600 ">Contact</a></li>
+            </ul>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-black transition duration-300 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2 border-t mt-2">
+            <ul class="flex flex-col space-y-4">
+                 <li><a href="./index.html" class="block text-gray-600 hover:text-black transition duration-300">Home</a></li>
+                 <li><a href="#" class="block text-gray-600 hover:text-black  transition duration-300">Products</a></li>
+                 <li><a href="#contact" class="block text-gray-600 hover:text-black  transition duration-300">Contact</a></li>
+            </ul>
+           
+        </div>
+    </header>
+    
+  <div class="mb-6 text-center">
+            <h2 class="text-3xl font-bold text-gray-900 leading-tight">Our Products</h2>
+            <p class="text-sm text-gray-500 mt-2">Explore our blessed collection of Hajj & Umrah gifts, crafted to share love and barakah worldwide.</p>
+        </div>
+    <section id="products">
+        <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Page Title -->
+        <div class="mb-6 text-center">
+            <h2 class="text-3xl font-bold text-gray-900 leading-tight">Our Products</h2>
+            <p class="text-sm text-gray-500 mt-2">Explore our blessed collection of Hajj & Umrah gifts, crafted to share love and barakah worldwide.</p>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+            <!-- Product Card  -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden card">
+                <img class="w-full h-56 object-cover" src="./dates_resized.jpg" alt="Stylish T-Shirt">
+                <div class="p-4">
+                    <h3 class="font-medium text-lg text-gray-900">Dates</h3>
+                    <p class="text-sm text-gray-500">Men's Collection</p>
+                    <p class="text-xl font-bold text-gray-800 mt-2">$25.00</p>
+                    <button class="mt-4 w-full text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors duration-200"style="background:#a49126">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md overflow-hidden card">
+                <img class="w-full h-56 object-cover" src="./zam_zam_resized.jpg" alt="Sporty Shorts">
+                <div class="p-4">
+                    <h3 class="font-medium text-lg text-gray-900">Zam-Zam Water</h3>
+                    <p class="text-sm text-gray-500">Active Wear</p>
+                    <p class="text-xl font-bold text-gray-800 mt-2">$35.00</p>
+                    <button class="mt-4 w-full  text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors duration-200"style="background:#a49126">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md overflow-hidden card">
+                <img class="w-full h-56 object-cover" src="./candy_resized.jpg" alt="Eco-Friendly Sneakers">
+                <div class="p-4">
+                    <h3 class="font-medium text-lg text-gray-900">Chocolates</h3>
+                    <p class="text-sm text-gray-500">Footwear</p>
+                    <p class="text-xl font-bold text-gray-800 mt-2">$85.00</p>
+                    <button class="mt-4 w-full  text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors duration-200"style="background:#a49126">
+                     Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md overflow-hidden card">
+                <img class="w-full h-56 object-cover" src="./attar_resized.jpg" alt="Winter Jacket">
+                <div class="p-4">
+                    <h3 class="font-medium text-lg text-gray-900">Attar</h3>
+                    <p class="text-sm text-gray-500">Outerwear</p>
+                    <p class="text-xl font-bold text-gray-800 mt-2">$120.00</p>
+                    <button class="mt-4 w-full  text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors duration-200"style="background:#a49126">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md overflow-hidden card">
+                <img class="w-full h-56 object-cover" src="./prayer_mat_resized.jpg" alt="Classic Jeans">
+                <div class="p-4">
+                    <h3 class="font-medium text-lg text-gray-900">Prayer Mat</h3>
+                    <p class="text-sm text-gray-500">Denim</p>
+                    <p class="text-xl font-bold text-gray-800 mt-2">$55.00</p>
+                    <button class="mt-4 w-full  text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors duration-200"style="background:#a49126">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md overflow-hidden card">
+                <img class="w-full h-56 object-cover" src="./tashib.jpg" alt="Comfortable Hoodie">
+                <div class="p-4">
+                    <h3 class="font-medium text-lg text-gray-900">Tasbih</h3>
+                    <p class="text-sm text-gray-500">Casual Wear</p>
+                    <p class="text-xl font-bold text-gray-800 mt-2">$45.00</p>
+                    <button class="mt-4 w-full text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors duration-200"style="background:#a49126">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md overflow-hidden card">
+                <img class="w-full h-56 object-cover" src="./bookmark.jpg" alt="Everyday Dress">
+                <div class="p-4">
+                    <h3 class="font-medium text-lg text-gray-900">kabha Bookmark</h3>
+                    <p class="text-sm text-gray-500">Women's Collection</p>
+                    <p class="text-xl font-bold text-gray-800 mt-2">$65.00</p>
+                    <button class="mt-4 w-full  text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors duration-200"style="background:#a49126">
+                       Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md overflow-hidden card">
+                <img class="w-full h-56 object-cover" src="./phone case.jpg" alt="Leather Belt">
+                <div class="p-4">
+                    <h3 class="font-medium text-lg text-gray-900">Islamic Phone Case</h3>
+                    <p class="text-sm text-gray-500">Accessories</p>
+                    <p class="text-xl font-bold text-gray-800 mt-2">$30.00</p>
+                    <button class="mt-4 w-full text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors duration-200"style="background:#a49126">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    </section>
+
+    <section id="details">
+        <div class="container mx-auto p-4 sm:p-6 lg:p-8 mt-8">
+        <div class="bg-white rounded-xl overflow-hidden main-card flex flex-col md:flex-row">
+            <!-- Product Image Section -->
+            <div class="w-full md:w-1/2 p-4">
+                <img class="w-full h-auto rounded-xl object-cover" src="./cor img 1.jpg" alt="A clear pouch containing travel essentials for Hajj and Umrah pilgrims. The pouch is decorated with elegant black and gold Arabic calligraphy.">
+            </div>
+
+            <!-- Product Details Section -->
+            <div class="w-full md:w-1/2 p-6 md:p-10 flex flex-col justify-center">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">Hajj & Umrah Gift Set</h1>
+                <p class="text-xl text-gray-600 mt-2">$29.99</p>
+                <p class="text-gray-700 mt-6 leading-relaxed">
+                    Thoughtfully curated, this elegant gift set provides pilgrims with essential items for their sacred journey. Presented in a beautiful clear pouch adorned with intricate black and gold Arabic calligraphy, it contains travel-sized toiletries such as an unscented soap bar and a small prayer mat, designed for comfort and convenience during the pilgrimage.
+                </p>
+
+                <h3 class="text-lg font-semibold text-gray-800 mt-6">Product Details</h3>
+                <ul class="list-disc list-inside text-gray-600 mt-2 space-y-2">
+                   <li><span class="font-medium text-gray-800">Dates:</span> A classic and nutritious energy source for the journey.</li>
+                    <li><span class="font-medium text-gray-800">Zam Zam Water:</span> Holy water from the Zamzam Well, an integral part of the pilgrimage.</li>
+                    <li><span class="font-medium text-gray-800">Chocolate:</span> A sweet treat to enjoy.</li>
+                    <li><span class="font-medium text-gray-800">Prayer Mat:</span> A lightweight and portable mat for prayers on the go.</li>
+                    <li><span class="font-medium text-gray-800">Attar:</span> A small bottle of non-alcoholic fragrance, ideal for personal use.</li>
+                </ul>
+
+                <button class="mt-8 w-full md:w-auto  text-white font-semibold py-3 px-8 rounded-lg hover:bg-indigo-700 transition-colors duration-200" style="background-color: #a49126;">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+    </section>
+
+</body>
+<footer class=" text-black w-100" style="color: black;">
+  <div class="container-fluid text-center px-0">
+    <div class="mb-4">
+      <h2 class="text-black fw-bolder mb-2">Let's Connect</h2>
+      <p class="text-black-50 mx-auto" style="max-width: 500px;">
+        Stay in the loop with our latest news and exclusive offers. We're excited to have you join our community.
+      </p>
+    </div>
+    <div class="mb-4">
+      <a href="#" class="text-black-50 me-3">
+        <i class="fab fa-facebook-f fa-lg"></i>
+      </a>
+      <a href="#" class="text-black-50 me-3">
+        <i class="fab fa-instagram fa-lg"></i>
+      </a>
+      <a href="#" class="text-black-50">
+        <i class="fab fa-twitter fa-lg"></i>
+      </a>
+    </div>
+    <div class="mb-4">
+      <a href="./index.html" class="text-black-50 me-3">About</a>
+      <span class="text-white-50 me-3">|</span>
+      <a href="#products" class="text-black-50 me-3">Products</a>
+      <span class="text-white-50 me-3">|</span>
+      <a href="./index.html" class="text-black-50">Contact</a>
+    </div>
+    <p class="text-muted small mb-0">© 2025 Shop. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+ <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        const slider = document.getElementById('image-slider');
+        const prevButton = document.getElementById('prev-slide');
+        const nextButton = document.getElementById('next-slide');
+        const dotsContainer = document.getElementById('slider-dots');
+        const dots = document.querySelectorAll('#slider-dots > button');
+        const slides = document.querySelectorAll('#image-slider > .slide-item');
+
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+
+        function updateSlider() {
+            slider.style.transform = `translateX(${-currentIndex * 100}%)`;
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex > 0) ? currentIndex - 1 : totalSlides - 1;
+            updateSlider();
+        });
+
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex < totalSlides - 1) ? currentIndex + 1 : 0;
+            updateSlider();
+        });
+
+        dotsContainer.addEventListener('click', (event) => {
+            if (event.target.classList.contains('dot')) {
+                const index = Array.from(dots).indexOf(event.target);
+                if (index !== -1) {
+                    currentIndex = index;
+                    updateSlider();
+                }
+            }
+        });
+
+        // Auto-play the slider every 5 seconds
+        let autoPlayInterval = setInterval(() => {
+            currentIndex = (currentIndex < totalSlides - 1) ? currentIndex + 1 : 0;
+            updateSlider();
+        }, 5000);
+
+        // Pause auto-play when hovering over the slider
+        const sliderContainer = document.querySelector('.slider-container');
+        sliderContainer.addEventListener('mouseenter', () => {
+            clearInterval(autoPlayInterval);
+        });
+
+        sliderContainer.addEventListener('mouseleave', () => {
+            autoPlayInterval = setInterval(() => {
+                currentIndex = (currentIndex < totalSlides - 1) ? currentIndex + 1 : 0;
+                updateSlider();
+            }, 5000);
+        });
+    </script>
+</html>
